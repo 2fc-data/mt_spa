@@ -14,19 +14,12 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { cn } from '@/lib/utils';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
+// Dialog components removed in favor of native full screen layout
 
 import { useNavigate } from 'react-router-dom';
 import { LogIn, KeyRound, Mail, Loader2 } from 'lucide-react';
 import { inputCls, labelCls } from '@/components/ui/FormField';
 import logo_MaisTalent from '@/assets/logo_mt.png';
-import logo from '@/assets/logo.png';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -52,7 +45,6 @@ interface LoginProps {
 }
 
 export const Login: React.FC<LoginProps> = ({
-  isOpen = true,
   onClose,
   onForgotPassword,
 }) => {
@@ -136,54 +128,64 @@ export const Login: React.FC<LoginProps> = ({
   };
 
   return (
-    <>
-      <div 
-        className="fixed inset-0 z-[-1] bg-repeat bg-center" 
-        style={{ backgroundImage: `url(${logo})` }} 
-      />
-      <Dialog open={isOpen} onOpenChange={handleClose}>
-        <SEO title={isForgotPassword ? "Recuperar Senha" : "Login"} robots="noindex, nofollow" />
+    <main className="min-h-screen w-full flex bg-background">
+      <SEO title={isForgotPassword ? "Recuperar Senha" : "Login"} robots="noindex, nofollow" />
 
-        <DialogContent className="sm:max-w-120 border-white/10 shadow-2xl bg-card/95 backdrop-blur-xl sm:rounded-2xl p-0 overflow-hidden">
-        <img src={logo_MaisTalent} alt="Logo" className="mx-auto rounded-2xl p-3 " />
-        <div className="bg-linear-to-br from-primary/10 via-transparent to-primary/5 p-6">
-          <DialogHeader className="mb-9">
-            <div className="flex flex-row items-center justify-center gap-2">
-              <div className="w-7 h-7 bg-primary/10 rounded-2xl flex items-center justify-center shadow-inner">
-                {isForgotPassword ? <Mail className="w-5 h-5 text-primary" /> : <LogIn className="w-5 h-5 text-primary" />}
-              </div>
-              <DialogTitle className="text-2xl font-black tracking-tight">
-                {isForgotPassword ? "Recuperar Senha" : "Login"}
-              </DialogTitle>
+      {/* Left Side: Branding / Split Screen */}
+      <div className="hidden lg:flex w-1/2 relative bg-gradient-primary items-center justify-center overflow-hidden">
+        {/* Decorative background pattern */}
+        <div className="relative z-10 flex flex-col items-center animate-in fade-in zoom-in-95 duration-1000">
+          <img src={logo_MaisTalent} alt="Logo" className="w-80 rounded-3xl p-6 bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl hover-glow" />
+          <h2 className="mt-12 text-4xl font-black text-primary tracking-tight drop-shadow-md">
+            Bem-vindo ao Sistema
+          </h2>
+          <p className="mt-3 text-lg text-foreground/80 font-medium drop-shadow">
+            Gerenciamento inteligente de talentos
+          </p>
+        </div>
+      </div>
+
+      {/* Right Side: Form */}
+      <div className="w-full lg:w-1/2 flex items-center justify-center px-4 py-2 sm:p-12 relative bg-background overflow-hidden">
+        <div className="w-full max-w-md space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
+          <div className="flex flex-col items-center text-center space-y-3 mb-10">
+            {/* Mobile Logo */}
+            <div className="w-64 max-w-full p-2 bg-primary/5 rounded-3xl flex items-center justify-center shadow-inner mb-3 lg:hidden">
+              <img src={logo_MaisTalent} alt="Logo" className="w-full rounded-xl" />
             </div>
+            
+            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center shadow-inner lg:flex hidden mb-2 transition-elegant hover-lift">
+              {isForgotPassword ? <Mail className="w-6 h-6 text-primary" /> : <LogIn className="w-6 h-6 text-primary" />}
+            </div>
+            
+            <h1 className="text-3xl font-black tracking-tight text-foreground">
+              {isForgotPassword ? "Recuperar Senha" : "Acesse sua conta"}
+            </h1>
+            <p className="text-muted-foreground font-medium">
+              {isForgotPassword ? "Siga as instruções por e-mail" : "Entre com suas credenciais"}
+            </p>
+          </div>
 
-            <DialogDescription className="text-center pt-2">
-              <span className={cn(labelCls, "bg-clip-text text-muted-foreground")}>
-                {isForgotPassword ? "Instruções por e-mail" : ""}
-              </span>
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="w-full mx-auto">
+          <div className="bg-card border border-border shadow-2xl shadow-primary/5 rounded-[2rem] p-8 sm:p-10 backdrop-blur-xl transition-elegant">
             {!isForgotPassword ? (
               <>
                 <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <FormField
                       control={form.control}
                       name="username"
                       render={({ field }) => (
-                        <FormItem className="space-y-1.5">
+                        <FormItem className="space-y-2">
                           <label className={labelCls}>Usuário ou E-mail</label>
                           <FormControl>
                             <div className="relative group">
                               <Input
                                 placeholder="nome@exemplo.com…"
                                 {...field}
-                                className={cn(inputCls, "pl-11")}
+                                className={cn(inputCls, "pl-12 h-12 transition-elegant focus-gold bg-background/50")}
                                 autoComplete="username"
                               />
-                              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
                             </div>
                           </FormControl>
                           <FormMessage />
@@ -194,7 +196,7 @@ export const Login: React.FC<LoginProps> = ({
                       control={form.control}
                       name="password"
                       render={({ field }) => (
-                        <FormItem className="space-y-1.5">
+                        <FormItem className="space-y-2">
                           <label className={labelCls}>Senha</label>
                           <FormControl>
                             <div className="relative group">
@@ -202,25 +204,25 @@ export const Login: React.FC<LoginProps> = ({
                                 type="password"
                                 placeholder="••••••••"
                                 {...field}
-                                className={cn(inputCls, "pl-11")}
+                                className={cn(inputCls, "pl-12 h-12 transition-elegant focus-gold bg-background/50")}
                                 autoComplete="current-password"
                               />
-                              <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                              <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
                             </div>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                    <div className="flex flex-col gap-4 pt-2">
+                    <div className="flex flex-col gap-4 pt-4">
                       <Button
                         type="submit"
-                        className="h-12 font-black uppercase tracking-widest text-xs rounded-2xl shadow-lg shadow-primary/20 hover:shadow-primary/30 active:scale-[0.98] transition-all"
+                        className="h-14 font-black uppercase tracking-widest text-sm rounded-2xl shadow-xl shadow-primary/20 hover:shadow-primary/40 hover-lift transition-elegant"
                         disabled={loginMutation.isPending}
                       >
                         {loginMutation.isPending ? (
                           <>
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            <Loader2 className="w-5 h-5 mr-3 animate-spin" />
                             Autenticando…
                           </>
                         ) : 'Acessar Sistema'}
@@ -228,7 +230,7 @@ export const Login: React.FC<LoginProps> = ({
                       <Button
                         type="button"
                         variant="ghost"
-                        className="h-12 font-bold uppercase tracking-widest text-[10px] rounded-2xl border border-white/5"
+                        className="h-12 font-bold uppercase tracking-widest text-xs rounded-2xl border border-border hover:bg-muted hover:text-foreground transition-elegant"
                         onClick={() => {
                           form.reset();
                           setSubmissionStatus(null);
@@ -251,18 +253,18 @@ export const Login: React.FC<LoginProps> = ({
 
                 <div className="relative mt-8">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-white/10" />
+                    <div className="w-full border-t border-border" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-card px-2 text-muted-foreground">ou continue com</span>
+                    <span className="bg-card px-4 font-semibold text-muted-foreground">ou entre com</span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 mt-6">
+                <div className="grid grid-cols-2 gap-4 mt-8">
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-12 rounded-2xl border-white/10 hover:bg-white/5 font-bold text-xs uppercase tracking-widest"
+                    className="h-14 rounded-2xl border-border hover:bg-muted hover:text-foreground font-bold text-xs uppercase tracking-widest transition-elegant hover-lift"
                     onClick={() => window.location.href = `${API_URL}/auth/linkedin`}
                   >
                     <LinkedInIcon />
@@ -271,7 +273,7 @@ export const Login: React.FC<LoginProps> = ({
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-12 rounded-2xl border-white/10 hover:bg-white/5 font-bold text-xs uppercase tracking-widest"
+                    className="h-14 rounded-2xl border-border hover:bg-muted hover:text-foreground font-bold text-xs uppercase tracking-widest transition-elegant hover-lift"
                     onClick={() => window.location.href = `${API_URL}/auth/google`}
                   >
                     <GoogleIcon />
@@ -280,8 +282,8 @@ export const Login: React.FC<LoginProps> = ({
                 </div>
               </>
             ) : (
-              <form onSubmit={handleForgotSubmit} className="space-y-5">
-                <div className="space-y-1.5">
+              <form onSubmit={handleForgotSubmit} className="space-y-6">
+                <div className="space-y-2">
                   <label className={labelCls}>Seu E-mail Cadastrado</label>
                   <div className="relative group">
                     <Input
@@ -289,30 +291,30 @@ export const Login: React.FC<LoginProps> = ({
                       placeholder="exemplo@email.com…"
                       value={forgotEmail}
                       onChange={(e) => setForgotEmail(e.target.value)}
-                      className={cn(inputCls, "pl-11")}
+                      className={cn(inputCls, "pl-12 h-12 transition-elegant focus-gold bg-background/50")}
                       required
                       autoComplete="email"
                     />
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
                   </div>
                 </div>
-                <div className="flex flex-col gap-4 pt-2">
+                <div className="flex flex-col gap-4 pt-4">
                   <Button
                     type="submit"
-                    className="h-12 font-black uppercase tracking-widest text-xs rounded-2xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-all"
+                    className="h-14 font-black uppercase tracking-widest text-sm rounded-2xl shadow-xl shadow-primary/20 hover-lift transition-elegant"
                     disabled={forgotPasswordMutation.isPending}
                   >
                     {forgotPasswordMutation.isPending ? (
                       <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        <Loader2 className="w-5 h-5 mr-3 animate-spin" />
                         Enviando…
                       </>
-                    ) : 'Enviar Link de Recuperação'}
+                    ) : 'Enviar Link'}
                   </Button>
                   <Button
                     type="button"
                     variant="ghost"
-                    className="h-12 font-bold uppercase tracking-widest text-[10px] rounded-2xl border border-white/5"
+                    className="h-12 font-bold uppercase tracking-widest text-xs rounded-2xl border border-border hover:bg-muted hover:text-foreground transition-elegant"
                     onClick={() => setIsForgotPassword(false)}
                   >
                     Voltar para Login
@@ -335,8 +337,7 @@ export const Login: React.FC<LoginProps> = ({
             )}
           </div>
         </div>
-      </DialogContent>
-    </Dialog>
-    </>
+      </div>
+    </main>
   );
 };
