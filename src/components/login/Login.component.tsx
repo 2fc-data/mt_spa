@@ -154,7 +154,7 @@ export const Login: React.FC<LoginProps> = ({
               <img src={logo_MaisTalent} alt="Logo" className="w-full rounded-xl" />
             </div>
             
-            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center shadow-inner lg:flex hidden mb-2 transition-elegant hover-lift">
+            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center shadow-inner lg:flex mb-2 transition-elegant hover-lift">
               {isForgotPassword ? <Mail className="w-6 h-6 text-primary" /> : <LogIn className="w-6 h-6 text-primary" />}
             </div>
             

@@ -1,5 +1,5 @@
 /**
- * @copyright 2025 Marcell Ferreira - Advocacia
+ * @copyright 2025 RH
  * @license Apache-2.0
  */
 

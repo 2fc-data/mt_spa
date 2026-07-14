@@ -15,13 +15,13 @@ export const SEO: React.FC<SEOProps> = ({
   description,
   canonical,
   type = "website",
-  name = "Marcell Ferreira - Advocacia",
+  name = "RH Consultoria",
   robots
 }) => {
   const fullTitle = title ? `${title} | ${name}` : name;
   const defaultDescription = "Escritório de advocacia especializado em Direito Trabalhista e Previdenciário em Campinas, Guaxupé e Poços de Caldas.";
   const metaDescription = description || defaultDescription;
-  const siteUrl = "https://marcellferreira.com.br";
+  const siteUrl = "https://maistalent.com.br";
 
   return (
     <Helmet>
@@ -39,7 +39,7 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
 
       {/* Twitter tags */}
-      <meta name="twitter:creator" content="@marcellferreira" />
+      <meta name="twitter:creator" content="@maistalent" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
